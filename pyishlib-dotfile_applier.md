@@ -147,18 +147,3 @@ Args:
 Returns:
     Number of files applied, or 0 if the user declined or
     there were no changes.
-
-### Module Functions
-
-#### `register_cli(subparsers: argparse._SubParsersAction)`
-
-Register dotfile subcommands onto an existing subparsers group.
-
-This allows a parent CLI to embed the dotfile commands as part of a
-larger tool, e.g.::
-
-    parent_sub = parent_parser.add_subparsers(...)
-    dotfile_applier.register_cli(parent_sub)
-
-Args:
-    subparsers: An `argparse._SubParsersAction` to add commands to.

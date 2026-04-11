@@ -7,6 +7,7 @@
 
 #### Python Modules
 
+  - [[_compat|pyishlib-_compat]]
   - [[command_runner|pyishlib-command_runner]]
   - [[diff|pyishlib-diff]]
   - [[dotfile|pyishlib-dotfile]]
@@ -20,6 +21,7 @@
   - [[file_preprocessor|pyishlib-file_preprocessor]]
   - [[installer|pyishlib-installer]]
   - [[installer_apt|pyishlib-installer_apt]]
+  - [[installer_base|pyishlib-installer_base]]
   - [[installer_brew|pyishlib-installer_brew]]
   - [[installer_cargo|pyishlib-installer_cargo]]
   - [[installer_config|pyishlib-installer_config]]

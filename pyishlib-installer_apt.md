@@ -8,44 +8,18 @@ Helper library for apt package installing tasks
 
 Helper class for managing apt packages
 
-#### `__init__(runner: CommandRunner)`
-
-#### `has_apt`
-
-Check if apt is available
-
-#### `namespace`
-
-Get the common Namespace for installer commands
-
-#### `can_use_apt(pkg: Optional[Any] = None)`
-
-Check if apt is available, and optionally, if pkg can use it
-
-#### `get_apt_pkgs(pkgs)`
-
-Get the apt packages from a list of packages
-
-#### `is_apt_pkg_installed(pkg)`
+#### `is_pkg_installed(pkg: dict)`
 
 Check if an apt package is installed
 
-#### `install_apt_pkgs(pkgs: Iterable[dict])`
+#### `install_pkgs(pkgs: Sequence[dict])`
 
 Install a list of apt packages
 
-#### `install_apt_pkg(pkg)`
-
-Install an apt package
-
-#### `install_apt_pkg_unless_found(pkg)`
-
-Install an apt package unless it is already installed
-
-#### `update_apt_pkgs()`
+#### `update_pkgs()`
 
 Update all installed apt packages
 
-#### `update_and_install_all(pkgs)`
+#### `update_and_install_all(pkgs: Sequence[dict])`
 
 Update apt packages, then install new apt pkgs

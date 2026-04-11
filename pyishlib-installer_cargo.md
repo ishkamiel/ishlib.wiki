@@ -8,48 +8,22 @@ Helper library for package installing tasks
 
 Helper class for managing rust and cargo packages
 
-#### `__init__(runner: CommandRunner)`
-
-#### `has_cargo`
-
-Check if cargo is available
-
-#### `namespace`
-
-Get the common Namespace for installer commands
-
-#### `can_use_cargo(pkg: Optional[Any] = None)`
-
-Check if cargo is available, and optionally, if pkg can use it
-
-#### `get_cargo_pkgs(pkgs)`
-
-Get the cargo packages from a list of packages
-
-#### `is_cargo_pkg_installed(pkg)`
+#### `is_pkg_installed(pkg: dict)`
 
 Check if a cargo package is installed
 
-#### `install_cargo_pkgs(pkgs: Iterable[dict])`
+#### `install_pkgs(pkgs: Sequence[dict])`
 
 Install a list of cargo packages
-
-#### `install_cargo_pkg(pkg)`
-
-Install a cargo package
-
-#### `install_cargo_pkg_unless_found(pkg)`
-
-Install a cargo package unless it is already installed
-
-#### `update_cargo_pkgs()`
-
-Update all installed cargo packages
 
 #### `update_or_install_rust()`
 
 Update rustup and install stable if needed
 
-#### `update_and_install_all(pkgs)`
+#### `update_pkgs()`
+
+Update all installed cargo packages
+
+#### `update_and_install_all(pkgs: Sequence[dict])`
 
 Update rust, cargo and cargo packages, then install new cargo pkgs

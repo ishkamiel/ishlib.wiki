@@ -14,42 +14,26 @@ Helper class for managing python packages via pip
 
 Get the pip install command for the current platform
 
+#### `available`
+
+Check if pip is available (with platform-specific fallbacks).
+
 #### `has_pip`
 
-Check if pip is available
+Alias for `available`.
 
-#### `namespace`
-
-Get the common Namespace for installer commands
-
-#### `can_use_pip(pkg: Optional[Any] = None)`
-
-Check if pip is available, and optionally, if pkg can use it
-
-#### `get_pip_pkgs(pkgs)`
-
-Get the pip packages from a list of packages
-
-#### `is_pip_pkg_installed(pkg)`
+#### `is_pkg_installed(pkg: dict)`
 
 Check if a pip package is installed
 
-#### `install_pip_pkgs(pkgs: Iterable[dict])`
+#### `install_pkgs(pkgs: Sequence[dict])`
 
 Install a list of pip packages
 
-#### `install_pip_pkg(pkg)`
-
-Install a pip package
-
-#### `install_pip_pkg_unless_found(pkg)`
-
-Install a pip package unless it is already installed
-
-#### `update_pip_pkgs()`
+#### `update_pkgs()`
 
 Update all installed pip packages
 
-#### `update_and_install_pip_pkgs(pkgs)`
+#### `update_and_install_all(pkgs: Sequence[dict])`
 
 Update python, pip and pip packages, then install new pip pkgs
