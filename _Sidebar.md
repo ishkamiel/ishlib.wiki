@@ -32,4 +32,5 @@
   - [[ish_config|pyishlib-ish_config]]
   - [[ish_metadata|pyishlib-ish_metadata]]
   - [[ishfiles|pyishlib-ishfiles]]
+  - [[isholate|pyishlib-isholate]]
   - [[schema_validation|pyishlib-schema_validation]]

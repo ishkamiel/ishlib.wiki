@@ -50,7 +50,7 @@ Change directory to path, optionally creating it if it does not exist
 
 Remove path, optionally recursively
 
-#### `mkdir(path: Path, parents: Optional[bool] = False)`
+#### `mkdir(path: Path, parents: bool = False)`
 
 Create path, optionally creating parent directories
 

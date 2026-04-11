@@ -160,6 +160,10 @@ Functions: `merge_metadata`, `extract_packages_from_metadata`, `collect_metadata
 
 ishfiles -- dotfile manager built on pyishlib.
 
+## [`isholate`](pyishlib-isholate.md)
+
+isholate -- Incus-based isolation containers with host user mirroring.
+
 ## [`schema_validation`](pyishlib-schema_validation.md)
 
 Shared schema validation for installer configs and `__ISH__` metadata.

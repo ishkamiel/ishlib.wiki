@@ -33,7 +33,7 @@ Get an installer backend instance by name.
 
 Get an installer namespace by name.
 
-#### `get_installer(pkg: dict)`
+#### `get_installer(pkg: Mapping)`
 
 Get the installer for a package.
 
@@ -41,7 +41,7 @@ Get the installer for a package.
 
 Install all packages.
 
-#### `have_pkg(package: dict)`
+#### `have_pkg(package: Mapping)`
 
 Check if a package is installed.
 
@@ -49,6 +49,6 @@ Check if a package is installed.
 
 Install a package
 
-#### `get_missing_pkgs(pkgs: Iterable[dict])`
+#### `get_missing_pkgs(pkgs: Iterable[Mapping])`
 
 Check if a list of commands are available.
