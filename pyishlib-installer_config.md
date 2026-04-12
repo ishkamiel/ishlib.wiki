@@ -8,27 +8,15 @@ Classes to manage installer configuration
 
 Class for handling installer configuration
 
-#### `__init__(config: Mapping[str, Any], config_fn: Path)`
+#### `__init__(config: Mapping[str, Any], config_fn: Path, cfg: Optional[Any] = None)`
 
 #### `config_file`
 
 Get the configuration file name
 
-#### `on_windows`
-
-True if running on Windows
-
-#### `on_gnome`
-
-True if running Gnome
-
-#### `on_ubuntu`
-
-True if on Ubuntu
-
 #### `get_pkgs()`
 
-Get the packages from the configuration
+Get the packages from the configuration, applying OS and tag filters.
 
 #### `get_pkg(name: str)`
 
@@ -38,10 +26,10 @@ Get a package by name
 
 Class for handling installer configuration from a JSON file
 
-#### `__init__(config_fn: Path, kwargs = {})`
+#### `__init__(config_fn: Path, cfg: Optional[Any] = None, kwargs = {})`
 
 ### `InstallerConfigTOML`
 
 Class for handling installer configuration from a TOML file
 
-#### `__init__(config_fn: Path, kwargs = {})`
+#### `__init__(config_fn: Path, cfg: Optional[Any] = None, kwargs = {})`

@@ -123,6 +123,12 @@ Custom script-based package installer.
 
 - `InstallerCustom` -- Installer backend that runs user-provided install scripts.
 
+## [`installer_dnf`](pyishlib-installer_dnf.md)
+
+Helper library for dnf package installing tasks
+
+- `InstallerDnf` -- Helper class for managing dnf packages
+
 ## [`installer_pip`](pyishlib-installer_pip.md)
 
 Helper library for package installing tasks
@@ -137,12 +143,11 @@ Helper library for package installing tasks
 
 ## [`ish_comp`](pyishlib-ish_comp.md)
 
-Common utilities for pyishlib: logging setup, prompts, and enums.
+Common utilities for pyishlib: logging setup and process helpers.
 
-- `Choice` -- Enum for choices
 - `IshLogFormatter` -- Custom formatter to prefix log levels
 
-Functions: `setup_logging`, `prompt_yes_no_always`, `die`
+Functions: `setup_logging`, `die`
 
 ## [`ish_config`](pyishlib-ish_config.md)
 
@@ -169,3 +174,17 @@ isholate -- Incus-based isolation containers with host user mirroring.
 Shared schema validation for installer configs and `__ISH__` metadata.
 
 Functions: `load_packages_schema`, `load_metadata_schema`, `validate_packages`, `validate_metadata`
+
+## [`tag_filter`](pyishlib-tag_filter.md)
+
+Shared tag-filter logic for packages and scripts.
+
+Functions: `passes_tags`, `tag_matches`
+
+## [`userio`](pyishlib-userio.md)
+
+User I/O utilities: prompting, boolean parsing, and interactive choices.
+
+- `Choice` -- Result of a yes / no / always prompt.
+
+Functions: `normalise_str`, `normalise_bool`, `getch`, `prompt_string`, `prompt_bool`, `prompt_choice`, `prompt_yes_no_always`

@@ -113,4 +113,4 @@ True when the log level is INFO or lower.
 
 True when the log level is ERROR or higher.
 
-#### `__init__(dry_run: bool = False, log_level: int = logging.WARNING, args: Any = None, conf: Any = None, defaults: dict = dict(), constants: dict = dict(), context: DotfileContext = DotfileContext())`
+#### `__init__(dry_run: bool = False, log_level: int = logging.WARNING, args: Any = None, conf: Any = None, defaults: dict = dict(), constants: dict = dict(), context: DotfileContext = DotfileContext(), data_template: Dict[str, Any] = dict())`

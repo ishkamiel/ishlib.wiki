@@ -58,6 +58,14 @@ case of failure, do not return.
 
 Print an info message.
 
+#### `ish_info ...`
+
+Print an info message.
+
+When `ISHLIB_LOG_OUT` is set, writes `info<TAB><message>` to that path
+(e.g. a named FIFO) instead of stderr.  This allows structured log
+capture without any changes to the calling script.
+
 #### `ish_prompt ...`
 
 Print a message and read input from stdin.
@@ -66,9 +74,26 @@ Print a message and read input from stdin.
 
 Print a warning message.
 
+When `ISHLIB_LOG_OUT` is set, writes `warn<TAB><message>` to that path
+instead of stderr.
+
 #### `ish_fail ...`
 
 Prints the args and then calls `exit 1`
+
+#### `ish_error ...`
+
+Print a non-fatal error message.
+
+When `ISHLIB_LOG_OUT` is set, writes `error<TAB><message>` to that path
+instead of stderr.
+
+#### `ish_fatal ...`
+
+Print a fatal error message and exit 1.
+
+When `ISHLIB_LOG_OUT` is set, writes `fatal<TAB><message>` to that path
+instead of stderr, then exits.
 
 #### `ish_say_dry_run ...`
 

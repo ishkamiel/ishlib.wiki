@@ -69,9 +69,20 @@ The primary OS identifier used for conditional evaluation.
 
 All OS/distro tags that apply to the current platform.
 
-#### `is_ignored(name: str)`
+#### `is_ignored(name: str, rel_path: Optional[Path] = None)`
 
 Return *True* if *name* should be skipped during discovery.
+
+Args:
+    name:     The bare filename (`entry.name`) of the entry being
+              checked.
+    rel_path: The path of the entry relative to the source root.
+              Required for patterns that contain `/`; without it,
+              path-based patterns are silently skipped.
+
+Patterns that contain `/` are matched against the full relative path
+string using `fnmatch.fnmatch`.  Patterns without `/` are
+matched against *name* only (the existing behaviour).
 
 ### Module Functions
 

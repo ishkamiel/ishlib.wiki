@@ -26,6 +26,7 @@
   - [[installer_cargo|pyishlib-installer_cargo]]
   - [[installer_config|pyishlib-installer_config]]
   - [[installer_custom|pyishlib-installer_custom]]
+  - [[installer_dnf|pyishlib-installer_dnf]]
   - [[installer_pip|pyishlib-installer_pip]]
   - [[installer_winget|pyishlib-installer_winget]]
   - [[ish_comp|pyishlib-ish_comp]]
@@ -34,3 +35,5 @@
   - [[ishfiles|pyishlib-ishfiles]]
   - [[isholate|pyishlib-isholate]]
   - [[schema_validation|pyishlib-schema_validation]]
+  - [[tag_filter|pyishlib-tag_filter]]
+  - [[userio|pyishlib-userio]]

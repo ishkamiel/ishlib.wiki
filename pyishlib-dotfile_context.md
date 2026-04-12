@@ -55,6 +55,38 @@ Merge a mapping into the context, converting values to strings.
 
 Merge a mapping, but only for keys not already set.
 
+#### `prompt(key: str, message: str, default: str = '')`
+
+Return the stored value for *key*, or prompt the user interactively.
+
+If *key* is already set and non-empty, returns the stored value without
+prompting.  Delegates all I/O to `pyishlib.userio.prompt_string`.
+
+This method is accessible as `ish.prompt(key, message, default)`
+inside `@ish if` expressions and from the `@ish prompt` directive.
+
+#### `prompt_bool(key: str, message: str, default: bool = False)`
+
+Return the stored value for *key*, or prompt the user for a yes/no answer.
+
+If *key* is already set and its value is recognised by
+`pyishlib.userio.normalise_bool`, returns the canonical
+`"true"` or `"false"` string without prompting.  Unrecognised
+values are treated as unset and fall through to the prompt path.
+Delegates I/O to `pyishlib.userio.prompt_bool`.
+
+#### `prompt_choice(key: str, message: str, values: list, default: Optional[str] = None)`
+
+Return the stored value for *key*, or prompt the user to pick from *values*.
+
+If *key* is already set and its normalised value matches one of the
+normalised *values*, returns the stored value without prompting.
+Invalid stored values are treated as unset and fall through to the
+prompt path.  Delegates I/O to `pyishlib.userio.prompt_choice`.
+
+The returned string is always from the *values* list (original casing)
+for freshly-prompted values; existing stored values are kept as-is.
+
 #### `as_dict()`
 
 Return a plain dict copy of all variables.

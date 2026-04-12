@@ -53,7 +53,7 @@ Raises:
     UnicodeDecodeError: If the file cannot be read as UTF-8.
     FileNotFoundError: If the script file does not exist.
 
-#### `execute(env: Optional[Dict[str, str]] = None)`
+#### `execute(env: Optional[Dict[str, str]] = None, script_logger: Optional['ScriptLogger'] = None)`
 
 Preprocess and execute the script.
 
@@ -61,9 +61,18 @@ The preprocessed script is written to a temporary file which is
 then executed.  The interpreter is chosen based on the shebang
 line or file extension.
 
+When *script_logger* is provided, the bash helper prelude
+(`ish_info`, `ish_warn`, `ish_error`, `ish_fatal`) is
+injected after the shebang line of shell scripts, and all
+stdout/stderr from the script is captured and written to the run
+log.
+
 Args:
-    env: Optional extra environment variables to set for the
-         script process (merged with the current environment).
+    env:           Optional extra environment variables to set for
+                   the script process (merged with the current
+                   environment).
+    script_logger: Optional `pyishlib.ishfiles.script_logger.ScriptLogger`
+                   for structured logging and output capture.
 
 Returns:
     True if the script exited successfully (returncode 0).
