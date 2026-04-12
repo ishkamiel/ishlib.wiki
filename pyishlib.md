@@ -25,7 +25,7 @@ Single dotfile representation and path-translation helpers.
 - `ChangeType` -- Type of change to apply.
 - `DotFile` -- Represents a single dotfile managed by the applier.
 
-Functions: `translate_name`, `translate_path`, `reverse_translate_name`, `reverse_translate_path`
+Functions: `is_executable_name`, `translate_name`, `translate_path`, `reverse_translate_name`, `reverse_translate_path`
 
 ## [`dotfile_applier`](pyishlib-dotfile_applier.md)
 

@@ -129,6 +129,9 @@ Print a human-readable summary of pending changes.
 
 Copy changed files into the target directory.
 
+Files whose source name carries the `executable_` prefix are made
+executable (`chmod +x`) after copying.
+
 Args:
     changes: Dotfiles from `get_changes`.
 

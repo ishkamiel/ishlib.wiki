@@ -6,7 +6,7 @@ Single dotfile representation and path-translation helpers.
 
 Provides the `DotFile` value object that tracks a managed dotfile
 through the discover / prepare / apply pipeline, along with chezmoi-style
-`dot_` name translation.
+`dot_` and `executable_` name translation.
 
 Ignore-list constants and utilities live in :mod:`dotfile_ignore`.
 
@@ -59,6 +59,12 @@ Extracted __ISH__ metadata, populated during preprocessing.
 
 True if metadata has been read (even if no metadata was found).
 
+#### `executable`
+
+True if the source filename carries the `executable_` prefix.
+
+When *True*, the applied file must be made executable (`chmod +x`).
+
 #### `effective_source`
 
 The file to compare / copy: staged copy if available, else source.
@@ -69,16 +75,22 @@ Compare the effective source against the target.
 
 Returns:
     `ChangeType.NEW` if the target does not exist,
-    `ChangeType.MODIFIED` if it differs, or *None* if
-    the files are identical.
+    `ChangeType.MODIFIED` if content differs or if the
+    target is missing its executable bit when the source carries
+    the `executable_` prefix, or *None* if everything matches.
 
 ### Module Functions
+
+#### `is_executable_name(name: str)`
+
+Return *True* if *name* carries the `executable_` prefix.
 
 #### `translate_name(name: str)`
 
 Translate a single path component from dotfile repo naming.
 
-Converts the `dot_` prefix to a literal `.` prefix.
+Strips `executable_` first (so `executable_dot_foo` → `.foo`),
+then converts a remaining `dot_` prefix to a literal `.` prefix.
 
 #### `translate_path(rel_path: Path)`
 
@@ -86,11 +98,12 @@ Translate all components of a relative path.
 
 Each component is passed through `translate_name`.
 
-#### `reverse_translate_name(name: str)`
+#### `reverse_translate_name(name: str, executable: bool = False)`
 
 Reverse-translate a single path component to dotfile repo naming.
 
-Converts a leading `.` to the `dot_` prefix.
+Converts a leading `.` to the `dot_` prefix and prepends
+`executable_` when *executable* is `True`.
 
 #### `reverse_translate_path(rel_path: Path)`
 
