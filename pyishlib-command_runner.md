@@ -32,11 +32,18 @@ Is always-sudo mode enabled, i.e., sudo without asking
 
 #### `run_sudo(command: Iterable[str], force_sudo: Optional[bool] = False, kwargs = {})`
 
-Run command with sudo (not available on Windows)
+Thin wrapper for `run` with `sudo=True`.
 
-#### `run(command: Iterable[str], work_dir: Optional[Path] = None, quiet: bool = False, kwargs = {})`
+Prefer `runner.run(cmd, sudo=True)` in new code.
 
-Run command
+#### `run(command: Iterable[str], work_dir: Optional[Path] = None, quiet: bool = False, sudo: bool = False, force_sudo: Optional[bool] = False, kwargs = {})`
+
+Run command.
+
+When *sudo* is True the command is prefixed with `sudo` and
+runs through `_check_sudo` for user confirmation (unless
+*force_sudo* is True or `always_sudo` is set).  Raises
+`OSError` on Windows when *sudo* is True.
 
 #### `git(command: Iterable[str], work_dir: Optional[Path] = None, kwargs = {})`
 
