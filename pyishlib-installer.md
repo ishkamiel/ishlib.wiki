@@ -45,6 +45,14 @@ Install all packages.
 
 Check if a package is installed.
 
+#### `pkg_is_available(package: Mapping)`
+
+Return True if any backend that can handle *package* also reports it
+as available in its repo/index.
+
+Uses `Namespace.is_pkg_available` on each backend.  Falls back
+to True for backends that don't override it (non-apt/dnf backends).
+
 #### `install_pkg(pkg: dict)`
 
 Install a package

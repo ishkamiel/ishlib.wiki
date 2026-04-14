@@ -27,6 +27,15 @@ True if the underlying tool is present on the system.
 
 Return a `Namespace` object wiring generic names to this backend.
 
+#### `is_pkg_available(pkg: Optional[Any] = None)`
+
+Return True if *pkg* is known to the backend's repo/index.
+
+The default implementation delegates to `can_install`, which
+means "the tool is present and the package dict has the right key".
+Backends with actual repo-availability checks (e.g. apt, dnf) should
+override this to probe the local package index.
+
 #### `can_install(pkg: Optional[Any] = None)`
 
 Return True if this backend can handle *pkg*.

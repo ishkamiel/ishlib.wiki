@@ -12,6 +12,10 @@ Helper class for managing dnf packages
 
 Check if a dnf package is installed via rpm -q
 
+#### `is_pkg_available(pkg: Optional[Any] = None)`
+
+Return True if *pkg* is known to the local dnf repo index.
+
 #### `install_pkgs(pkgs: Sequence[dict])`
 
 Install a list of dnf packages

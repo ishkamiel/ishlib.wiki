@@ -10,7 +10,21 @@ Helper class for managing apt packages
 
 #### `is_pkg_installed(pkg: dict)`
 
-Check if an apt package is installed
+Check if an apt package is installed.
+
+Handles transitional and virtual packages by first checking the
+literal package name via `dpkg-query`, then falling back to
+`apt-cache showpkg` to find providing packages (e.g.
+`gnome-extensions-app` → `gnome-shell-extension-prefs`).
+
+#### `is_pkg_available(pkg: Optional[Any] = None)`
+
+Return True if *pkg* is known to the local apt index.
+
+Uses `apt-cache showpkg` to check whether the package has any
+versions in the index (real package) or any Reverse Provides
+(virtual/transitional package whose providers exist in the index).
+Returns False if apt is unavailable or the package is unknown.
 
 #### `install_pkgs(pkgs: Sequence[dict])`
 

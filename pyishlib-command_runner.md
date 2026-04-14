@@ -4,6 +4,10 @@
 
 Helper commands for running commands and common shell tasks.
 
+### `UserDeclinedError`
+
+Raised when the user explicitly declines a prompted action (e.g. sudo).
+
 ### `CommandRunner`
 
 Helper class for running commands and common shell tasks
