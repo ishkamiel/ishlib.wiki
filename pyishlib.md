@@ -26,7 +26,7 @@ Single dotfile representation and path-translation helpers.
 - `ChangeType` -- Type of change to apply.
 - `DotFile` -- Represents a single dotfile managed by the applier.
 
-Functions: `is_executable_name`, `translate_name`, `translate_path`, `reverse_translate_name`, `reverse_translate_path`
+Functions: `is_executable_name`, `is_mergejson_name`, `translate_name`, `translate_path`, `reverse_translate_name`, `reverse_translate_path`
 
 ## [`dotfile_applier`](pyishlib-dotfile_applier.md)
 
@@ -169,6 +169,12 @@ ishfiles -- dotfile manager built on pyishlib.
 ## [`isholate`](pyishlib-isholate.md)
 
 isholate -- Incus-based isolation containers with host user mirroring.
+
+## [`json_merge`](pyishlib-json_merge.md)
+
+RFC 7396 JSON Merge Patch helpers.
+
+Functions: `deep_merge_json`, `canonical_json`, `semantic_equal`
 
 ## [`schema_validation`](pyishlib-schema_validation.md)
 

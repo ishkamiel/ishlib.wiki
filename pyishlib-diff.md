@@ -13,7 +13,7 @@ when git is not available.
    The git backend uses file paths as diff headers; the *old_label* and
    *new_label* parameters are only honoured by the Python fallback.
 
-#### `print_diff(old: Path, new: Path, old_label: str, new_label: str)`
+#### `print_diff(old: Path, new: Path, old_label: str, new_label: str, force_python: bool = False)`
 
 Print a unified diff between two files.
 
@@ -22,12 +22,17 @@ to `difflib.unified_diff` when git is unavailable or fails.
 
 The *old_label* and *new_label* are used in the Python fallback's
 `---` / `+++` headers; git uses the actual file paths instead.
+Callers that need the labels honoured (e.g. because *old* or *new*
+is a temporary file that does not represent a meaningful path)
+should pass `force_python=True` to skip the git backend.
 
 Args:
-    old:       Path to the "before" file.
-    new:       Path to the "after" file.
-    old_label: Label for the `---` header (Python fallback only).
-    new_label: Label for the `+++` header (Python fallback only).
+    old:          Path to the "before" file.
+    new:          Path to the "after" file.
+    old_label:    Label for the `---` header (Python fallback only).
+    new_label:    Label for the `+++` header (Python fallback only).
+    force_python: When *True*, skip the git backend so the caller-
+                  supplied labels are used verbatim.
 
 #### `print_new_file(new: Path, new_label: str)`
 

@@ -34,6 +34,7 @@
   - [[ish_metadata|pyishlib-ish_metadata]]
   - [[ishfiles|pyishlib-ishfiles]]
   - [[isholate|pyishlib-isholate]]
+  - [[json_merge|pyishlib-json_merge]]
   - [[schema_validation|pyishlib-schema_validation]]
   - [[tag_filter|pyishlib-tag_filter]]
   - [[userio|pyishlib-userio]]

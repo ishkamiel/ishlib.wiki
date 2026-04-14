@@ -65,6 +65,13 @@ True if the source filename carries the `executable_` prefix.
 
 When *True*, the applied file must be made executable (`chmod +x`).
 
+#### `mergejson`
+
+True if the source filename carries the `mergejson_` prefix.
+
+When *True*, the file is treated as an RFC 7396 JSON Merge Patch
+that combines with any existing target rather than replacing it.
+
 #### `effective_source`
 
 The file to compare / copy: staged copy if available, else source.
@@ -79,18 +86,36 @@ Returns:
     target is missing its executable bit when the source carries
     the `executable_` prefix, or *None* if everything matches.
 
+For `mergejson_` files the comparison is performed by parsing
+both sides as JSON and comparing semantically, so key ordering
+inside objects does not count as a change.
+
 ### Module Functions
 
 #### `is_executable_name(name: str)`
 
 Return *True* if *name* carries the `executable_` prefix.
 
+#### `is_mergejson_name(name: str)`
+
+Return *True* if *name* carries the `mergejson_` prefix.
+
+The check tolerates a leading `executable_` prefix so that
+`executable_mergejson_foo.json` is still detected as a mergejson
+file.
+
 #### `translate_name(name: str)`
 
 Translate a single path component from dotfile repo naming.
 
-Strips `executable_` first (so `executable_dot_foo` → `.foo`),
-then converts a remaining `dot_` prefix to a literal `.` prefix.
+Strips prefixes in the order `executable_` → `mergejson_` →
+`dot_`, then converts a remaining `dot_` prefix to a literal
+`.` prefix.  Examples:
+
+- `executable_dot_foo` → `.foo`
+- `mergejson_settings.json` → `settings.json`
+- `mergejson_dot_settings.json` → `.settings.json`
+- `executable_mergejson_dot_foo.json` → `.foo.json`
 
 #### `translate_path(rel_path: Path)`
 
@@ -98,12 +123,14 @@ Translate all components of a relative path.
 
 Each component is passed through `translate_name`.
 
-#### `reverse_translate_name(name: str, executable: bool = False)`
+#### `reverse_translate_name(name: str, executable: bool = False, mergejson: bool = False)`
 
 Reverse-translate a single path component to dotfile repo naming.
 
 Converts a leading `.` to the `dot_` prefix and prepends
-`executable_` when *executable* is `True`.
+`mergejson_` when *mergejson* is `True` and `executable_` when
+*executable* is `True` (outermost).  This is the symmetric
+counterpart of `translate_name`.
 
 #### `reverse_translate_path(rel_path: Path)`
 
