@@ -52,23 +52,24 @@ Args:
     args:      Optional argparse namespace (highest priority).
     defaults:  Optional fallback dict (lowest priority).
 
-#### `from_args(args: Optional[Any] = None, conf: Optional[Any] = None, defaults: Optional[dict] = None)`
+#### `from_args(args: Optional[Any] = None, conf: Optional[Any] = None, repo_conf: Optional[Any] = None, defaults: Optional[dict] = None)`
 
 Build an `IshConfig` from argparse / conf objects.
 
-The lookup priority is: *args* > *conf* > *defaults* > hardcoded
-fallback.
+The lookup priority is: *args* > *conf* > *repo_conf* > *defaults* >
+hardcoded fallback.
 
-All three objects are stored so `get_opt` and attribute
-access can resolve arbitrary names later.
+All objects are stored so `get_opt` and attribute access can
+resolve arbitrary names later.
 
 Uses a temporary instance internally so that the full
 `get_opt` resolution chain is applied consistently.
 
 Args:
-    args:     An argparse namespace (or similar object).
-    conf:     A configuration object (e.g. from JSON/TOML).
-    defaults: Optional dict of fallback values.
+    args:      An argparse namespace (or similar object).
+    conf:      A configuration object (e.g. from JSON/TOML).
+    repo_conf: Optional repo-level config (lower priority than *conf*).
+    defaults:  Optional dict of fallback values.
 
 #### `set_default(name: str, value: Any)`
 
@@ -113,4 +114,4 @@ True when the log level is INFO or lower.
 
 True when the log level is ERROR or higher.
 
-#### `__init__(dry_run: bool = False, log_level: int = logging.WARNING, args: Any = None, conf: Any = None, defaults: dict = dict(), constants: dict = dict(), context: DotfileContext = DotfileContext(), data_template: Dict[str, Any] = dict())`
+#### `__init__(dry_run: bool = False, log_level: int = logging.WARNING, args: Any = None, conf: Any = None, repo_conf: Any = None, defaults: dict = dict(), constants: dict = dict(), context: DotfileContext = DotfileContext(), data_template: Dict[str, Any] = dict())`
