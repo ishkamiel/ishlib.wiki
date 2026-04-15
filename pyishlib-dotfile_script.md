@@ -62,10 +62,11 @@ then executed.  The interpreter is chosen based on the shebang
 line or file extension.
 
 When *script_logger* is provided, the bash helper prelude
-(`ish_info`, `ish_warn`, `ish_error`, `ish_fatal`) is
-injected after the shebang line of shell scripts, and all
-stdout/stderr from the script is captured and written to the run
-log.
+(`ish_info`, `ish_warning`, `ish_error`, `ish_critical`) is
+injected after the shebang line of shell scripts, and stdout/stderr
+from the script are captured into separate streams.  Each line is
+forwarded to `pyishlib.ishfiles.script_logger.ScriptLogger.log_stream`
+tagged with `1>` (stdout) or `2>` (stderr) and the script name.
 
 Args:
     env:           Optional extra environment variables to set for

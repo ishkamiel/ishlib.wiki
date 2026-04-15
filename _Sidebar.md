@@ -31,6 +31,7 @@
   - [[installer_winget|pyishlib-installer_winget]]
   - [[ish_comp|pyishlib-ish_comp]]
   - [[ish_config|pyishlib-ish_config]]
+  - [[ish_logging|pyishlib-ish_logging]]
   - [[ish_metadata|pyishlib-ish_metadata]]
   - [[ishfiles|pyishlib-ishfiles]]
   - [[isholate|pyishlib-isholate]]

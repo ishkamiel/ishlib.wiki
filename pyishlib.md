@@ -144,17 +144,23 @@ Helper library for package installing tasks
 
 ## [`ish_comp`](pyishlib-ish_comp.md)
 
-Common utilities for pyishlib: logging setup and process helpers.
+Common utilities for pyishlib: process helpers.
 
-- `IshLogFormatter` -- Custom formatter to prefix log levels
-
-Functions: `setup_logging`, `die`
+Functions: `die`
 
 ## [`ish_config`](pyishlib-ish_config.md)
 
 Shared configuration for pyishlib components.
 
 - `IshConfig` -- Shared configuration for all pyishlib components.
+
+## [`ish_logging`](pyishlib-ish_logging.md)
+
+Unified logging setup for pyishlib.
+
+- `IshLogFormatter` -- Format log records with short level tags and optional script label.
+
+Functions: `setup_logging`
 
 ## [`ish_metadata`](pyishlib-ish_metadata.md)
 

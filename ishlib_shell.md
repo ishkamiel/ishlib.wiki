@@ -54,9 +54,26 @@ followed by all arguments colorized as specified by global color tags.
 At present, all printouts are to stderr. All functions return 0, or, in
 case of failure, do not return.
 
-#### `ish_say ...`
+When `ISHLIB_LOG_OUT` is set (a path to a FIFO or file managed by the
+Python-side ScriptLogger), functions write `level<TAB>message` to that
+path for structured capture instead of printing to stderr.  Valid levels
+mirror Python's `logging` vocabulary: `debug`, `info`, `warning`, `error`,
+`critical`.
 
-Print an info message.
+#### `ish_debug ...`
+
+Print a debug message if DEBUG is set to 1.
+
+When `ISHLIB_LOG_OUT` is set, writes `debug<TAB><message>` to that path
+regardless of the `DEBUG` environment variable (the Python side filters
+by handler level).
+
+##### Globals:
+
+```text
+      DEBUG          - when not set to 1, skips terminal output
+      ISHLIB_LOG_OUT - when set, writes structured log line instead
+```
 
 #### `ish_info ...`
 
@@ -70,16 +87,12 @@ capture without any changes to the calling script.
 
 Print a message and read input from stdin.
 
-#### `ish_warn ...`
+#### `ish_warning ...`
 
 Print a warning message.
 
-When `ISHLIB_LOG_OUT` is set, writes `warn<TAB><message>` to that path
+When `ISHLIB_LOG_OUT` is set, writes `warning<TAB><message>` to that path
 instead of stderr.
-
-#### `ish_fail ...`
-
-Prints the args and then calls `exit 1`
 
 #### `ish_error ...`
 
@@ -88,26 +101,17 @@ Print a non-fatal error message.
 When `ISHLIB_LOG_OUT` is set, writes `error<TAB><message>` to that path
 instead of stderr.
 
-#### `ish_fatal ...`
+#### `ish_critical ...`
 
-Print a fatal error message and exit 1.
+Print a critical error message and exit 1.
 
-When `ISHLIB_LOG_OUT` is set, writes `fatal<TAB><message>` to that path
-instead of stderr, then exits.
+When `ISHLIB_LOG_OUT` is set, writes `critical<TAB><message>` to that path
+instead of stderr, then exits.  The Python-side ScriptLogger treats
+`critical` as a fatal signal that aborts subsequent scripts.
 
 #### `ish_say_dry_run ...`
 
 Prints the args with the dry_run tag, mainly for internal use.
-
-#### `ish_debug ...`
-
-Print a debug message if DEBUG is set to 1.
-
-##### Globals:
-
-```text
-      DEBUG - does nothing unless DEBUG=1
-```
 
 #### `ishlib_debug ...`
 
@@ -141,7 +145,7 @@ Source:
 #### `download_file url dst`
 
 Attempts to download file at $url to $dst, creating the containing directory
-if needed. Will first try curl, then wget, and finally ish_fail if neither is
+if needed. Will first try curl, then wget, and exit with an error if neither is
 available.
 
 ##### Arguments:
@@ -221,7 +225,7 @@ position of the found variable into ${!pos_var}.
 ```
 
 Side-effects:
-    ${!pos_var} - set to -1 on ish_fail, otherwise to the position of needle
+    ${!pos_var} - set to -1 on error, otherwise to the position of needle
 
 ##### Returns:
 
