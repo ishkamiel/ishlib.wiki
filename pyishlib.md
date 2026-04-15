@@ -6,6 +6,8 @@
 
 Compatibility shims for optional dependencies.
 
+Functions: `load_toml_file`, `load_toml_file_strict`
+
 ## [`command_runner`](pyishlib-command_runner.md)
 
 Helper commands for running commands and common shell tasks.
