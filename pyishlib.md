@@ -15,6 +15,12 @@ Helper commands for running commands and common shell tasks.
 - `UserDeclinedError` -- Raised when the user explicitly declines a prompted action (e.g.
 - `CommandRunner` -- Helper class for running commands and common shell tasks
 
+## [`completions`](pyishlib-completions.md)
+
+Shell-completion generators for ishfiles and isholate.
+
+Functions: `generate`
+
 ## [`diff`](pyishlib-diff.md)
 
 Diff utilities for comparing files.

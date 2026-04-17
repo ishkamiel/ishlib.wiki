@@ -9,6 +9,7 @@
 
   - [[_compat|pyishlib-_compat]]
   - [[command_runner|pyishlib-command_runner]]
+  - [[completions|pyishlib-completions]]
   - [[diff|pyishlib-diff]]
   - [[dotfile|pyishlib-dotfile]]
   - [[dotfile_applier|pyishlib-dotfile_applier]]
