@@ -8,6 +8,12 @@ Compatibility shims for optional dependencies.
 
 Functions: `load_toml_file`, `load_toml_file_strict`
 
+## [`cli_passthrough`](pyishlib-cli_passthrough.md)
+
+Helper for forwarding to another pyishlib CLI's `main()`.
+
+Functions: `passthrough_to_cli`
+
 ## [`command_runner`](pyishlib-command_runner.md)
 
 Helper commands for running commands and common shell tasks.
@@ -87,6 +93,13 @@ Functions: `detect_distro`, `detect_os`, `detect_os_tags`, `normalise_os`, `shou
 Base file preprocessing: directive handling, variable substitution, metadata stripping.
 
 - `FilePreprocessor` -- Base preprocessor for files with `@ish` directives.
+
+## [`git_repo`](pyishlib-git_repo.md)
+
+Thin wrapper around a git working tree.
+
+- `NotAGitRepoError` -- Raised when a path is not inside a git working tree.
+- `GitRepo` -- Lightweight git working-tree wrapper.
 
 ## [`installer`](pyishlib-installer.md)
 
@@ -180,9 +193,19 @@ Functions: `merge_metadata`, `extract_packages_from_metadata`, `collect_metadata
 
 ishfiles -- dotfile manager built on pyishlib.
 
+## [`ishlib_folder`](pyishlib-ishlib_folder.md)
+
+The `.ishlib/` umbrella directory used by per-project ishlib state.
+
+- `IshlibFolder` -- Wrapper around a project's `.ishlib/` umbrella directory.
+
 ## [`isholate`](pyishlib-isholate.md)
 
 isholate -- Incus-based isolation containers with host user mirroring.
+
+## [`ishproject`](pyishlib-ishproject.md)
+
+Project-scoped wrapper around ishfiles.
 
 ## [`json_merge`](pyishlib-json_merge.md)
 

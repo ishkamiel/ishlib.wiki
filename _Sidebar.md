@@ -8,6 +8,7 @@
 #### Python Modules
 
   - [[_compat|pyishlib-_compat]]
+  - [[cli_passthrough|pyishlib-cli_passthrough]]
   - [[command_runner|pyishlib-command_runner]]
   - [[completions|pyishlib-completions]]
   - [[diff|pyishlib-diff]]
@@ -20,6 +21,7 @@
   - [[dotfile_script|pyishlib-dotfile_script]]
   - [[environment|pyishlib-environment]]
   - [[file_preprocessor|pyishlib-file_preprocessor]]
+  - [[git_repo|pyishlib-git_repo]]
   - [[installer|pyishlib-installer]]
   - [[installer_apt|pyishlib-installer_apt]]
   - [[installer_base|pyishlib-installer_base]]
@@ -35,7 +37,9 @@
   - [[ish_logging|pyishlib-ish_logging]]
   - [[ish_metadata|pyishlib-ish_metadata]]
   - [[ishfiles|pyishlib-ishfiles]]
+  - [[ishlib_folder|pyishlib-ishlib_folder]]
   - [[isholate|pyishlib-isholate]]
+  - [[ishproject|pyishlib-ishproject]]
   - [[json_merge|pyishlib-json_merge]]
   - [[schema_validation|pyishlib-schema_validation]]
   - [[tag_filter|pyishlib-tag_filter]]
