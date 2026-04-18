@@ -27,6 +27,10 @@ Shell-completion generators for ishfiles and isholate.
 
 Functions: `generate`
 
+## [`container`](pyishlib-container.md)
+
+Generic container backend abstractions for pyishlib.
+
 ## [`diff`](pyishlib-diff.md)
 
 Diff utilities for comparing files.

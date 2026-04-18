@@ -11,6 +11,7 @@
   - [[cli_passthrough|pyishlib-cli_passthrough]]
   - [[command_runner|pyishlib-command_runner]]
   - [[completions|pyishlib-completions]]
+  - [[container|pyishlib-container]]
   - [[diff|pyishlib-diff]]
   - [[dotfile|pyishlib-dotfile]]
   - [[dotfile_applier|pyishlib-dotfile_applier]]
