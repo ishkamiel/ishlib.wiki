@@ -68,7 +68,7 @@ Run `git worktree add [--detach] <path> [<branch>]`.
 
 #### `checkout_orphan(branch: str, work_dir: Path)`
 
-Run `git checkout --orphan <branch>` inside *work_dir*.
+Run `git switch --orphan <branch>` inside *work_dir*.
 
 #### `empty_commit(message: str, work_dir: Path)`
 
