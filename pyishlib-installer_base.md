@@ -8,9 +8,13 @@ Abstract base class for package installer backends.
 
 Abstract base class for package installer backends.
 
-Subclasses must set `INSTALLER_NAME` and implement the four
-abstract methods: `is_pkg_installed`, `install_pkgs`,
-`update_pkgs`, and `update_and_install_all`.
+Subclasses must set `INSTALLER_NAME` and implement the two
+abstract methods `is_pkg_installed` and `update_pkgs`.
+`install_pkgs` and `update_and_install_all` have default
+implementations on the base class — override them only if the
+default argv shape (`_build_install_cmd`) or sudo requirement
+(`_needs_sudo_for_install`) cannot express the backend's
+quirks (e.g. winget loops per package).
 
 Most subclasses also override `_tool_cmd` and `_pkg_key`
 to get the default `available` and `can_install` behaviour
@@ -52,18 +56,25 @@ Install a single package (delegates to `install_pkgs`).
 
 Install *pkg* only if `is_pkg_installed` returns False.
 
+#### `install_pkgs(pkgs: Sequence[dict])`
+
+Install all packages in *pkgs*.
+
+Default template: validate, build argv via `_build_install_cmd`,
+run with `_needs_sudo_for_install`.  Backends with a
+per-package invocation shape (winget) override this directly.
+
+#### `update_and_install_all(pkgs: Sequence[dict])`
+
+Update the backend, then install *pkgs*.
+
+Default covers 5/6 built-in backends.  Cargo overrides to inject
+its `update_or_install_rust()` step.
+
 #### `is_pkg_installed(pkg: dict)`
 
 Return True if *pkg* is already installed.
 
-#### `install_pkgs(pkgs: Sequence[dict])`
-
-Install all packages in *pkgs*.  Returns True on success.
-
 #### `update_pkgs()`
 
 Update all packages managed by this backend.
-
-#### `update_and_install_all(pkgs: Sequence[dict])`
-
-Update the backend and install any new packages in *pkgs*.

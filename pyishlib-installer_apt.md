@@ -26,14 +26,6 @@ versions in the index (real package) or any Reverse Provides
 (virtual/transitional package whose providers exist in the index).
 Returns False if apt is unavailable or the package is unknown.
 
-#### `install_pkgs(pkgs: Sequence[dict])`
-
-Install a list of apt packages
-
 #### `update_pkgs()`
 
 Update all installed apt packages
-
-#### `update_and_install_all(pkgs: Sequence[dict])`
-
-Update apt packages, then install new apt pkgs

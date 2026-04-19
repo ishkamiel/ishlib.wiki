@@ -14,12 +14,8 @@ Check if a winget package is installed
 
 #### `install_pkgs(pkgs: Sequence[dict])`
 
-Install a list of winget packages
+Install a list of winget packages, one at a time.
 
 #### `update_pkgs()`
 
 Update all installed winget packages
-
-#### `update_and_install_all(pkgs: Sequence[dict])`
-
-Update winget packages, then install new winget pkgs

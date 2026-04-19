@@ -12,14 +12,6 @@ Helper class for managing packages via Homebrew
 
 Check if a Homebrew package is installed
 
-#### `install_pkgs(pkgs: Sequence[dict])`
-
-Install a list of Homebrew packages
-
 #### `update_pkgs()`
 
 Update all installed Homebrew packages
-
-#### `update_and_install_all(pkgs: Sequence[dict])`
-
-Update Homebrew and Homebrew packages, then install new Homebrew pkgs

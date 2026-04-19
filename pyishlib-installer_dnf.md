@@ -16,14 +16,6 @@ Check if a dnf package is installed via rpm -q
 
 Return True if *pkg* is known to the local dnf repo index.
 
-#### `install_pkgs(pkgs: Sequence[dict])`
-
-Install a list of dnf packages
-
 #### `update_pkgs()`
 
 Update all installed dnf packages
-
-#### `update_and_install_all(pkgs: Sequence[dict])`
-
-Update dnf packages, then install new dnf pkgs

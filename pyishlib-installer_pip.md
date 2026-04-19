@@ -26,14 +26,6 @@ Alias for `available`.
 
 Check if a pip package is installed
 
-#### `install_pkgs(pkgs: Sequence[dict])`
-
-Install a list of pip packages
-
 #### `update_pkgs()`
 
 Update all installed pip packages
-
-#### `update_and_install_all(pkgs: Sequence[dict])`
-
-Update python, pip and pip packages, then install new pip pkgs

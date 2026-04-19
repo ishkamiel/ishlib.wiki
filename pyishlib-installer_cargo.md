@@ -12,10 +12,6 @@ Helper class for managing rust and cargo packages
 
 Check if a cargo package is installed
 
-#### `install_pkgs(pkgs: Sequence[dict])`
-
-Install a list of cargo packages
-
 #### `update_or_install_rust()`
 
 Update rustup and install stable if needed

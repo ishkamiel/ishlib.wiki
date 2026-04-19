@@ -8,6 +8,18 @@ Compatibility shims for optional dependencies.
 
 Functions: `load_toml_file`, `load_toml_file_strict`
 
+## [`cli_base`](pyishlib-cli_base.md)
+
+Base class for argparse-based CLI tools shared by ishfiles/isholate/ishproject.
+
+- `BaseCLI` -- Template-method base for ishlib CLI tools.
+
+## [`cli_command`](pyishlib-cli_command.md)
+
+Base class for argparse subcommands shared by all ishlib CLI tools.
+
+- `CliCommand` -- A single argparse subcommand.
+
 ## [`cli_passthrough`](pyishlib-cli_passthrough.md)
 
 Helper for forwarding to another pyishlib CLI's `main()`.
