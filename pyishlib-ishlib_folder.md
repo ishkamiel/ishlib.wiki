@@ -14,10 +14,10 @@ subdirectory and never reaches into another tool's config module.
 
 Wrapper around a project's `.ishlib/` umbrella directory.
 
-Provides path accessors and `discover_*` helpers for each tool that
-stores per-project state under `.ishlib/`. All paths are resolved
-against the project root passed to the constructor; no parent search
-is performed.
+Provides path accessors and `discover_tool` helpers for each tool
+that stores per-project state under `.ishlib/`. All paths are
+resolved against the project root passed to the constructor; no
+parent search is performed.
 
 #### `__init__(root: Path)`
 
@@ -33,26 +33,22 @@ Absolute path of the `.ishlib/` directory itself (may not exist).
 
 True iff the `.ishlib/` directory exists.
 
-#### `ishfiles_dir`
+#### `tool_dir(name: str)`
 
-Absolute path of `.ishlib/ishfiles/` (may not exist).
+Absolute path of `.ishlib/<subdir>/` for the named tool (may not exist).
 
-#### `isholate_dir`
+Args:
+    name: Tool name as registered in :mod:`pyishlib.tools`.
 
-Absolute path of `.ishlib/isholate/` (may not exist).
+Raises:
+    ValueError: If *name* is not a registered tool.
 
-#### `ishproject_dir`
+#### `discover_tool(name: str)`
 
-Absolute path of `.ishlib/ishproject/` (may not exist).
+Return `.ishlib/<subdir>/` for *name* if it exists, else `None`.
 
-#### `discover_ishfiles()`
+Args:
+    name: Tool name as registered in :mod:`pyishlib.tools`.
 
-Return `.ishlib/ishfiles/` if it exists, else `None`.
-
-#### `discover_isholate()`
-
-Return `.ishlib/isholate/` if it exists, else `None`.
-
-#### `discover_ishproject()`
-
-Return `.ishlib/ishproject/` if it exists, else `None`.
+Raises:
+    ValueError: If *name* is not a registered tool.

@@ -23,7 +23,7 @@ Helper commands for running commands and common shell tasks.
 
 ## [`completions`](pyishlib-completions.md)
 
-Shell-completion generators for ishfiles and isholate.
+Shell-completion generators for all registered ishlib tools.
 
 Functions: `generate`
 
@@ -217,6 +217,12 @@ RFC 7396 JSON Merge Patch helpers.
 
 Functions: `deep_merge_json`, `canonical_json`, `semantic_equal`
 
+## [`launchers`](pyishlib-launchers.md)
+
+Launcher script generator for ishlib CLI tools.
+
+Functions: `render_launcher`, `install_all`
+
 ## [`schema_validation`](pyishlib-schema_validation.md)
 
 Shared schema validation for installer configs and `__ISH__` metadata.
@@ -228,6 +234,14 @@ Functions: `load_packages_schema`, `load_metadata_schema`, `validate_packages`, 
 Shared tag-filter logic for packages and scripts.
 
 Functions: `passes_tags`, `tag_matches`
+
+## [`tools`](pyishlib-tools.md)
+
+Central registry of all ishlib CLI tools.
+
+- `Tool`
+
+Functions: `all_tools`, `get`, `find`
 
 ## [`userio`](pyishlib-userio.md)
 

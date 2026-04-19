@@ -42,6 +42,8 @@
   - [[isholate|pyishlib-isholate]]
   - [[ishproject|pyishlib-ishproject]]
   - [[json_merge|pyishlib-json_merge]]
+  - [[launchers|pyishlib-launchers]]
   - [[schema_validation|pyishlib-schema_validation]]
   - [[tag_filter|pyishlib-tag_filter]]
+  - [[tools|pyishlib-tools]]
   - [[userio|pyishlib-userio]]
