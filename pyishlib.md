@@ -6,7 +6,7 @@
 
 Compatibility shims for optional dependencies.
 
-Functions: `load_toml_file`, `load_toml_file_strict`
+Functions: `load_toml_file`, `load_toml_file_strict`, `toml_escape_basic_string`, `atomic_write_text`
 
 ## [`cli_base`](pyishlib-cli_base.md)
 

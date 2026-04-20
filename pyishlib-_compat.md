@@ -24,3 +24,19 @@ Raises:
     ImportError: if `tomllib` is unavailable.
     ValueError: if the file cannot be parsed as TOML.
     OSError: if the file cannot be opened.
+
+#### `toml_escape_basic_string(value: str)`
+
+Escape *value* for inclusion in a TOML basic string literal.
+
+Protects a generated config against input that contains quotes,
+backslashes, newlines, or other C0 control characters; `tomllib`
+round-trips the escape sequences back to the original string on the
+next load.
+
+#### `atomic_write_text(path: Path, text: str)`
+
+Write *text* to *path* atomically via a sibling tmp file.
+
+Uses `os.replace` so a signal or crash mid-write cannot leave
+*path* containing a truncated / half-populated document.

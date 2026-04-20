@@ -62,6 +62,14 @@ Callers that need a commit-ish suitable for `git worktree add
 <path> <branch>` should pass `local_only=True`: a remote
 ref alone is not a local branch name.
 
+#### `current_branch()`
+
+Return the currently checked-out branch name, or `None` if detached.
+
+Runs `git symbolic-ref --quiet --short HEAD`. A detached HEAD
+has no symbolic branch, so the method returns `None` instead
+of raising.
+
 #### `list_tracked_files()`
 
 Return work-tree-relative paths of tracked files.
@@ -81,6 +89,15 @@ Run `git switch --orphan <branch>` inside *work_dir*.
 #### `empty_commit(message: str, work_dir: Path)`
 
 Run `git commit --allow-empty -m <message>` inside *work_dir*.
+
+#### `create_orphan_worktree(path: Path, branch: str, message: str)`
+
+Create orphan *branch* checked out as a worktree at *path*.
+
+Composes `add_worktree` (detached), `checkout_orphan`,
+a `git rm -rf .` to drop the seeded tree, and `empty_commit`
+so *branch* starts life with a single empty commit. Honours
+`self.runner.dry_run` via the underlying runner.
 
 #### `info_dir`
 

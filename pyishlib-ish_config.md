@@ -52,6 +52,34 @@ Args:
     args:      Optional argparse namespace (highest priority).
     defaults:  Optional fallback dict (lowest priority).
 
+#### `bootstrap(config_path: Path, section: str, prompts: Sequence[Tuple[str, str, str]], interactive: Optional[bool] = None)`
+
+Prompt for missing keys and write a TOML config at *config_path*.
+
+No-op when *config_path* already exists. Also a no-op on a
+non-interactive session (stdin is not a tty) with no file, so
+callers silently fall back to whatever `defaults` dict they
+pass into `from_toml` / `from_args`.
+
+Each entry in *prompts* is `(key, message, default)`. On an
+interactive run the user is prompted once per key via
+`pyishlib.userio.prompt_string`, then the file is written
+atomically with shape::
+
+    [<section>]
+    <key1> = "<value1>"
+    <key2> = "<value2>"
+
+Values are escaped per the TOML basic-string grammar so a
+hazardous input (embedded quote, backslash, newline) produces a
+file that round-trips cleanly through `from_toml`.
+
+Args:
+    config_path: Absolute path of the TOML file to create.
+    section:     Name of the single `[section]` table written.
+    prompts:     Ordered `(key, message, default)` tuples.
+    interactive: Override TTY detection (mainly for testing).
+
 #### `from_args(args: Optional[Any] = None, conf: Optional[Any] = None, repo_conf: Optional[Any] = None, defaults: Optional[dict] = None)`
 
 Build an `IshConfig` from argparse / conf objects.
