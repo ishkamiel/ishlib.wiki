@@ -67,3 +67,19 @@ Args:
     quiet:    When `True`, suppress `pyishlib.script.stdout` records
               on the terminal (script stdout captured as `1>` lines).
               Script stderr (`2>` lines) remains visible.
+
+#### `log_level_from_args(args: argparse.Namespace)`
+
+Map the unified ishlib flags (`--debug`/`-v`/`-q`) to a log level.
+
+Precedence: `--debug` > `-v/--verbose` > `-q/--quiet` > default.
+Missing attributes are treated as falsy, so this is safe to call on any
+namespace produced by an argparse parser that may or may not declare the
+flags (e.g. `ishproject` passthrough).
+
+#### `log_level_to_cli_flags(log_level: int)`
+
+Inverse of `log_level_from_args`.
+
+Returns the ishlib CLI flags that, when passed to a child invocation,
+would reproduce `log_level`. `WARNING` (the default) yields no flags.

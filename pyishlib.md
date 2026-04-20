@@ -197,7 +197,7 @@ Unified logging setup for pyishlib.
 
 - `IshLogFormatter` -- Format log records with short level tags and optional script label.
 
-Functions: `setup_logging`
+Functions: `setup_logging`, `log_level_from_args`, `log_level_to_cli_flags`
 
 ## [`ish_metadata`](pyishlib-ish_metadata.md)
 

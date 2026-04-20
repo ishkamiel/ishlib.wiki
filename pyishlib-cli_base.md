@@ -62,6 +62,11 @@ Turn parsed args into the context passed to `run`.  Default: args itself.
 
 Map parsed CLI flags to a logging level.
 
+Delegates to `pyishlib.ish_logging.log_level_from_args` so the
+booleans-to-level mapping has a single source of truth across all
+ishlib CLIs.  Subclasses may override for tools with non-standard flag
+semantics.
+
 #### `default_argv(argv: List[str])`
 
 Transform argv before parsing (e.g. `[]` → `["run"]` for isholate).
