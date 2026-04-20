@@ -62,6 +62,14 @@ Callers that need a commit-ish suitable for `git worktree add
 <path> <branch>` should pass `local_only=True`: a remote
 ref alone is not a local branch name.
 
+#### `list_tracked_files()`
+
+Return work-tree-relative paths of tracked files.
+
+Wraps `git -C <work_tree> ls-files -z` and splits on NUL.
+Read-only probe; bypasses `CommandRunner`'s dry-run simulation
+so callers can enumerate files under `--dry-run`.
+
 #### `add_worktree(path: Path, branch: Optional[str] = None, detach: bool = False)`
 
 Run `git worktree add [--detach] <path> [<branch>]`.
@@ -101,3 +109,14 @@ for a directory). Delegates to `ensure_exclude_pattern`.
 
 Raises:
     ValueError: *path* resolves outside the working tree.
+
+#### `remove_exclude_pattern(pattern: str)`
+
+Idempotently drop *pattern* from `info/exclude`.
+
+Returns `True` if the file was (or would be) modified, `False`
+if the pattern was absent. Honours `self.runner.dry_run`.
+
+#### `remove_path_excluded(path: Path)`
+
+Drop the exclude entry covering *path* (see `ensure_path_excluded`).
