@@ -124,6 +124,44 @@ Wraps `git -C <work_tree> ls-files -z` and splits on NUL.
 Read-only probe; bypasses `CommandRunner`'s dry-run simulation
 so callers can enumerate files under `--dry-run`.
 
+#### `status_porcelain()`
+
+Return the working-tree status as `{relative_path: XY_code}`.
+
+Runs `git status --porcelain=v1 -z` (NUL-delimited) and parses
+the output. Read-only probe; bypasses `CommandRunner`'s dry-run
+simulation so callers always see the true working-tree state.
+
+For renamed/copied entries the *destination* path is used as the
+key; the origin path is discarded.  An empty dict is returned when
+the repository has no uncommitted changes or when git exits
+non-zero (e.g. a bare repo).
+
+#### `commit_all(message: str)`
+
+Run `git commit -a -m <message>` in the working tree.
+
+Goes through `runner` so dry-run mode is respected.
+Returns the `CompletedProcess` without raising on non-zero exit
+(e.g. "nothing to commit"); callers are responsible for checking
+`returncode`.
+
+#### `push(extra_args: str = ())`
+
+Run `git push [extra_args]` in the working tree.
+
+Goes through `runner` so dry-run mode is respected.
+Returns the `CompletedProcess` without raising on non-zero exit;
+callers are responsible for checking `returncode`.
+
+#### `pull_rebase()`
+
+Run `git pull --rebase` in the working tree.
+
+Goes through `runner` so dry-run mode is respected.
+Returns the `CompletedProcess` without raising on non-zero exit;
+callers are responsible for checking `returncode`.
+
 #### `add_worktree(path: Path, branch: Optional[str] = None, detach: bool = False)`
 
 Run `git worktree add [--detach] <path> [<branch>]`.
