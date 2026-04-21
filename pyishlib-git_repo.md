@@ -62,6 +62,15 @@ Callers that need a commit-ish suitable for `git worktree add
 <path> <branch>` should pass `local_only=True`: a remote
 ref alone is not a local branch name.
 
+#### `remotes_with_branch(branch: str)`
+
+Return names of remotes that carry *branch*.
+
+Scans `refs/remotes/<remote>/<branch>` and returns the
+matching remote names in the order `git for-each-ref`
+enumerates them. Returns an empty list when no remote carries
+the branch or when there are no remotes at all.
+
 #### `current_branch()`
 
 Return the currently checked-out branch name, or `None` if detached.
@@ -69,6 +78,43 @@ Return the currently checked-out branch name, or `None` if detached.
 Runs `git symbolic-ref --quiet --short HEAD`. A detached HEAD
 has no symbolic branch, so the method returns `None` instead
 of raising.
+
+#### `list_remotes()`
+
+Return names of all configured remotes.
+
+Runs `git remote` via the read-only probe path so dry-run
+callers still see the real remote list.
+
+#### `remote_exists(name: str)`
+
+True if *name* is a configured remote in this repo.
+
+#### `remote_url(name: str)`
+
+Return the fetch URL of *name*, or `None` if the remote does not exist.
+
+#### `add_remote(name: str, url: str)`
+
+Run `git remote add <name> <url>`.
+
+Honours `self.runner.dry_run`.
+
+#### `fetch(remote: str, refspec: Optional[str] = None)`
+
+Run `git fetch --quiet <remote> [<refspec>]`.
+
+Honours `self.runner.dry_run`. Failures propagate as
+:exc:`subprocess.CalledProcessError`; callers decide how to
+report them.
+
+#### `create_tracking_branch(branch: str, remote: str)`
+
+Create local *branch* tracking `<remote>/<branch>`.
+
+Runs `git branch --track <branch> <remote>/<branch>`.
+Explicit `--track` survives `branch.autoSetupMerge=never`.
+Honours `self.runner.dry_run`.
 
 #### `list_tracked_files()`
 
