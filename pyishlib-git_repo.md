@@ -5,11 +5,11 @@
 Thin wrapper around a git working tree.
 
 The wrapper exists primarily so that callers do not hard-code
-`<root>/.git/info/exclude`: when the working tree is a submodule the
-real git directory lives under the parent repo's
-`.git/modules/<name>/` and the exclude file follows. `git rev-parse
---git-dir` resolves the right path in both cases, and `GitRepo`
-owns that resolution.
+`<root>/.git/info/`: when the working tree is a submodule the real
+git directory lives under the parent repo's `.git/modules/<name>/`
+(and for a linked worktree under `.git/worktrees/<name>/`). `git
+rev-parse --git-dir` resolves the right path in both cases, and
+`GitRepo` owns that resolution.
 
 ### `NotAGitRepoError`
 
@@ -124,7 +124,7 @@ Wraps `git -C <work_tree> ls-files -z` and splits on NUL.
 Read-only probe; bypasses `CommandRunner`'s dry-run simulation
 so callers can enumerate files under `--dry-run`.
 
-#### `status_porcelain()`
+#### `status_porcelain(include_ignored: bool = False)`
 
 Return the working-tree status as `{relative_path: XY_code}`.
 
@@ -136,6 +136,15 @@ For renamed/copied entries the *destination* path is used as the
 key; the origin path is discarded.  An empty dict is returned when
 the repository has no uncommitted changes or when git exits
 non-zero (e.g. a bare repo).
+
+Args:
+    include_ignored: When true, pass `--ignored=traditional` so
+        files excluded by `.git/info/exclude` / `.gitignore`
+        also appear in the output (with `!!` as their XY code).
+        Needed when the caller is working inside a worktree where
+        ignore rules from the shared exclude file should be
+        surfaced to the user (e.g. `ishfiles status` running in
+        the ishproject worktree).
 
 #### `commit_all(message: str)`
 
@@ -196,9 +205,7 @@ so *branch* starts life with a single empty commit. Honours
 Idempotently append *pattern* to `info/exclude`.
 
 Returns `True` if the file was (or would be) modified, `False`
-if the pattern was already present. Creates `info/` if
-missing. Honours `self.runner.dry_run`: when true the disk
-is not touched and the method logs the would-be append.
+if the pattern was already present. Honours `self.runner.dry_run`.
 
 #### `ensure_path_excluded(path: Path)`
 
