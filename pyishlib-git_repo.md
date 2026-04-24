@@ -124,6 +124,18 @@ Wraps `git -C <work_tree> ls-files -z` and splits on NUL.
 Read-only probe; bypasses `CommandRunner`'s dry-run simulation
 so callers can enumerate files under `--dry-run`.
 
+#### `list_submodules(recursive: bool = True)`
+
+Return absolute paths of every initialised submodule.
+
+Wraps `git submodule foreach [--recursive] --quiet`. Uninitialised
+submodules are silently skipped (`foreach` already excludes them);
+with `recursive=True` nested submodules are traversed too.
+Read-only probe; bypasses `CommandRunner`'s dry-run simulation
+so enumeration works under `--dry-run`. Returns an empty list
+when the repo has no submodules or when `git submodule foreach`
+fails for any reason.
+
 #### `status_porcelain(include_ignored: bool = False)`
 
 Return the working-tree status as `{relative_path: XY_code}`.
