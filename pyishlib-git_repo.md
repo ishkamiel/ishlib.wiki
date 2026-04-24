@@ -146,6 +146,20 @@ Args:
         surfaced to the user (e.g. `ishfiles status` running in
         the ishproject worktree).
 
+#### `stage(paths: Iterable[Path])`
+
+Run `git add -- <paths>` in the working tree.
+
+Each path is converted to a work-tree-relative pathspec so the
+call is invariant to symlinks in the caller's source path that
+would not match the resolved `work_tree`. Paths that
+resolve outside the work tree are logged and skipped. When no
+paths remain, returns a synthetic success without spawning git.
+
+Goes through `runner` so dry-run mode is respected.
+Returns the `CompletedProcess` without raising on non-zero
+exit; callers are responsible for checking `returncode`.
+
 #### `commit_all(message: str)`
 
 Run `git commit -a -m <message>` in the working tree.
