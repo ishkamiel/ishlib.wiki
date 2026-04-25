@@ -20,12 +20,6 @@ Base class for argparse subcommands shared by all ishlib CLI tools.
 
 - `CliCommand` -- A single argparse subcommand.
 
-## [`cli_passthrough`](pyishlib-cli_passthrough.md)
-
-Helper for forwarding to another pyishlib CLI's `main()`.
-
-Functions: `passthrough_to_cli`
-
 ## [`command_runner`](pyishlib-command_runner.md)
 
 Helper commands for running commands and common shell tasks.

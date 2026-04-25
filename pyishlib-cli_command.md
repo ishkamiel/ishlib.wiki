@@ -4,6 +4,13 @@
 
 Base class for argparse subcommands shared by all ishlib CLI tools.
 
+Also owns the passthrough machinery (`CliCommand.passthrough` and
+`CliCommand.compose_passthrough_argv`) used by wrapper tools such as
+`ishproject` whose subcommands delegate to `ishfiles`.  The argv
+composition helpers (`_compose_argv` and `_split_for_target`)
+are module-level so they are unit-testable without instantiating a
+subclass.
+
 ### `CliCommand`
 
 A single argparse subcommand.
@@ -12,9 +19,16 @@ Subclasses set `NAME`, `HELP`, and optionally
 `DESCRIPTION`; override `add_arguments` to declare
 subcommand-specific flags; and implement `run`.
 
-The context object passed to `run` is whatever
-`BaseCLI.resolve_config` returned — an `IshConfig` for
-ishfiles, the parsed `argparse.Namespace` for isholate, etc.
+The resolved context object (whatever `BaseCLI.resolve_config`
+returned — an `IshConfig` for ishfiles, an
+`argparse.Namespace` for isholate/ishproject) is stashed on
+`self.cfg` by `_entry` before `run` is called.
+
+To forward to another ishlib CLI, set `TARGET_MAIN` and
+`TARGET_BUILD_PARSER` on the subclass and call
+`passthrough` from `run`.
+
+#### `__init__()`
 
 #### `register(subparsers: argparse._SubParsersAction, add_common_flags: Callable[[argparse.ArgumentParser], None])`
 
@@ -24,6 +38,45 @@ Create the subparser, attach common + subcommand flags, wire dispatch.
 
 Declare subcommand-specific flags. Default: no extra arguments.
 
-#### `run(ctx: Any)`
+#### `run()`
 
 Execute the subcommand; return the process exit code.
+
+`self.cfg` has been populated by `_entry` before this is
+called.
+
+#### `forward_explicit_globals()`
+
+Reconstruct argv tokens for explicitly-set common flags.
+
+Decides whether each flag was typed on argv (versus defaulted
+or sourced from config) by checking:
+
+1. `self.cfg.is_explicit(name)` when `self.cfg` exposes it
+   (the `IshConfig` shape — ishfiles).
+2. `name in self.cfg._ish_explicit` otherwise (the raw
+   `argparse.Namespace` shape — ishproject / isholate).
+
+Only explicit flags are returned so a passthrough does not
+forge `--dry-run` when the user did not ask for it.
+
+#### `compose_passthrough_argv(subcommand: str, remainder: Iterable[str], global_args: Iterable[str] = ())`
+
+Build the argv the target CLI would be invoked with.
+
+Returns the list instead of running anything — useful for
+pre-scans that need to honour the same flags the real
+passthrough will.
+
+`global_args` is inserted verbatim before the subcommand —
+use it only for flags that the target parser declares at the
+*top level* (e.g. `--source`/`--target` on `ishfiles`).
+Explicit common flags from `forward_explicit_globals`
+join *remainder* so `_split_for_target` routes them to the
+correct side of the subcommand based on where the target
+declares them (ishfiles has `-v`/`--dry-run`/etc. on its
+subparsers, so they must land after the subcommand).
+
+#### `passthrough(subcommand: str, remainder: Iterable[str], global_args: Iterable[str] = ())`
+
+Invoke the target CLI with a composed argv; return its exit code.

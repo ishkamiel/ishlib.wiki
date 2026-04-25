@@ -121,6 +121,19 @@ Raises:
     ValueError: If the name is already registered with a different
                 value, or if it conflicts with an existing default.
 
+#### `is_explicit(name: str)`
+
+Return True iff *name* was set on the command line by the user.
+
+Backed by the `_ish_explicit` set populated by the wrapped argparse
+actions in `pyishlib.cli_base._explicit_action`.  Values that
+come from TOML config, `set_constant`, or `set_default`
+are NOT explicit by this definition — "explicit" means argv-sourced.
+
+Duck-typed on `self.args`: works for any object with an
+`_ish_explicit` attribute (e.g. a plain `argparse.Namespace`
+populated by a tool that has not adopted `IshConfig`).
+
 #### `get_opt(name: str, default: Any = _MISSING)`
 
 Look up *name* with constants -> args -> conf -> defaults -> *default* priority.
