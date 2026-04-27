@@ -256,3 +256,9 @@ User I/O utilities: prompting, boolean parsing, and interactive choices.
 - `Choice` -- Result of a yes / no / always prompt.
 
 Functions: `normalise_str`, `normalise_bool`, `getch`, `prompt_string`, `prompt_bool`, `prompt_choice`, `prompt_yes_no_always`
+
+## [`version_check`](pyishlib-version_check.md)
+
+Version parsing and probing helpers used by the installer pipeline.
+
+Functions: `parse_version`, `meets_min_version`, `probe_version`

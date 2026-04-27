@@ -48,3 +48,4 @@
   - [[tag_filter|pyishlib-tag_filter]]
   - [[tools|pyishlib-tools]]
   - [[userio|pyishlib-userio]]
+  - [[version_check|pyishlib-version_check]]

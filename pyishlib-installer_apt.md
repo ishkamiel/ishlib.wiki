@@ -17,6 +17,11 @@ literal package name via `dpkg-query`, then falling back to
 `apt-cache showpkg` to find providing packages (e.g.
 `gnome-extensions-app` → `gnome-shell-extension-prefs`).
 
+When `min_version` is set on the package, the installed
+version is read via `dpkg-query` and compared.  An installed
+package below `min_version` is treated as not installed so
+`apt install` runs and pulls a newer candidate.
+
 #### `is_pkg_available(pkg: Optional[Any] = None)`
 
 Return True if *pkg* is known to the local apt index.

@@ -10,7 +10,12 @@ Helper class for managing dnf packages
 
 #### `is_pkg_installed(pkg: dict)`
 
-Check if a dnf package is installed via rpm -q
+Check if a dnf package is installed via `rpm -q`.
+
+When `min_version` is set on the package, the installed
+`%{VERSION}` is read in the same query and compared.  An
+installed package below `min_version` is reported as not
+installed so the caller proceeds to install a newer build.
 
 #### `is_pkg_available(pkg: Optional[Any] = None)`
 
