@@ -4,8 +4,23 @@
 
 Generic container backend abstractions for pyishlib.
 
-Provides a backend-agnostic `Container` ABC and the
-`IncusContainer` implementation.  This package owns every
-`incus`-specific code path — tool-specific layers (such as
-`pyishlib.isholate`) must build on top of these classes rather than
-reach for the `incus` CLI directly.
+Provides:
+
+- `Container` — per-container handle ABC.
+- `ContainerBackend` — daemon-level backend ABC.
+- `IncusContainer` / `IncusBackend` — Incus implementations.
+- `get_backend` — single seam for selecting a backend.
+
+This package owns every backend-specific code path (today: Incus only).
+Tool-specific layers (such as `pyishlib.isholate`) must build on top
+of these classes rather than reach for a backend's CLI directly.
+
+#### `get_backend(name: Optional[str] = None)`
+
+Return the requested `ContainerBackend`.
+
+With `name=None` (the default) returns an `IncusBackend`.
+Future backends register themselves in the lookup table above.
+
+Raises:
+    ValueError: when *name* is not a known backend.

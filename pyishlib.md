@@ -37,6 +37,8 @@ Functions: `generate`
 
 Generic container backend abstractions for pyishlib.
 
+Functions: `get_backend`
+
 ## [`diff`](pyishlib-diff.md)
 
 Diff utilities for comparing files.
