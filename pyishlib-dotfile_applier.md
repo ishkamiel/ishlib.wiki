@@ -121,6 +121,27 @@ Args:
 Returns:
     Subset of *dotfiles* that are new or modified.
 
+#### `is_target_up_to_date(dotfile: DotFile)`
+
+Return True iff applying *dotfile* would produce no change.
+
+Runs `prepare` on a single dotfile and inspects the
+resulting `DotFile.get_change_type`.  Comparison is done
+in the same way as the real apply pipeline — byte-for-byte for
+plain files, semantic JSON match for `mergejson_` sources,
+and including the executable-bit check for `executable_`
+files.  Useful for callers like `ishfiles add` that want to
+detect "nothing to do" before writing back into the source.
+
+Note:
+    This invokes the full preprocessing pipeline, including
+    any `@ish` directives the source may contain.  Callers
+    that need to avoid interactive `@ish prompt*` directives
+    should pre-check the source themselves (see
+    `pyishlib.file_preprocessor.has_prompt_directives`)
+    and only call this method when it is safe to preprocess
+    non-interactively.
+
 #### `print_changes(changes: List[DotFile])`
 
 Print a human-readable summary of pending changes.

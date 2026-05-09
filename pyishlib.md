@@ -106,6 +106,8 @@ Base file preprocessing: directive handling, variable substitution, metadata str
 
 - `FilePreprocessor` -- Base preprocessor for files with `@ish` directives.
 
+Functions: `has_variable_refs`, `has_directives`, `has_prompt_directives`
+
 ## [`git_repo`](pyishlib-git_repo.md)
 
 Thin wrapper around a git working tree.
@@ -199,7 +201,7 @@ Functions: `setup_logging`, `log_level_from_args`, `log_level_to_cli_flags`
 
 Read embedded __ISH__ metadata from files.
 
-Functions: `merge_metadata`, `extract_packages_from_metadata`, `collect_metadata_packages`, `remove_metadata_blocks`, `read_metadata`, `scan_directory`, `register_cli`
+Functions: `merge_metadata`, `extract_packages_from_metadata`, `collect_metadata_packages`, `has_metadata`, `remove_metadata_blocks`, `read_metadata`, `scan_directory`, `register_cli`
 
 ## [`ishfiles`](pyishlib-ishfiles.md)
 

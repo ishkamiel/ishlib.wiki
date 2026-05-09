@@ -98,3 +98,20 @@ Args:
 
 Returns:
     The processed text.
+
+### Module Functions
+
+#### `has_variable_refs(text: str)`
+
+Return True if *text* contains any `${__ish_*}` reference.
+
+#### `has_directives(text: str)`
+
+Return True if *text* contains any `@ish` directive line.
+
+#### `has_prompt_directives(text: str)`
+
+Return True if *text* contains any interactive `@ish prompt*` directive.
+
+Used by callers that want to know whether running the preprocessor
+on *text* could block waiting for user input.
