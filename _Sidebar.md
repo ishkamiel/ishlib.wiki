@@ -8,6 +8,7 @@
 #### Python Modules
 
   - [[_compat|pyishlib-_compat]]
+  - [[_toml_edit|pyishlib-_toml_edit]]
   - [[cli_base|pyishlib-cli_base]]
   - [[cli_command|pyishlib-cli_command]]
   - [[command_runner|pyishlib-command_runner]]

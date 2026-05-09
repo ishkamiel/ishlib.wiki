@@ -143,6 +143,44 @@ Constants always win.  Unlike attribute access, this returns
 not found.  When no explicit *default* is given and the name is
 not found, returns `None`.
 
+#### `get_origin(name: str)`
+
+Return the layer that supplies *name* under `get_opt`.
+
+Walks the same chain as `get_opt` so the two never
+disagree.  Returns a `(layer, source)` tuple where *layer* is
+one of `"constant"`, `"cli"`, `"user-config"`,
+`"repo-config"`, `"default"`, or `"unset"`, and *source*
+is the originating file path (as a string) when applicable
+(`user-config` / `repo-config`) or `None` otherwise.
+
+#### `persist_user_value(section: str, leaf: str, value: str)`
+
+Write `[<section>] <leaf> = "<value>"` to the user-config TOML.
+
+Targets the path stored under `self.constants["config_file"]`,
+i.e. whatever was resolved at startup (default
+`~/.config/ishfiles/config.toml` for ishfiles, etc.).  The
+edit is line-targeted via
+`pyishlib._toml_edit.set_kv_in_text` so siblings of any
+TOML value type and any comments / blank lines survive.
+
+The write is atomic
+(`pyishlib._compat.atomic_write_text`); parent directories
+are created on demand.
+
+Args:
+    section: Top-level table name (e.g. `"ishfiles"`,
+             `"data"`).
+    leaf:    Bare-key name within the section.
+    value:   Scalar string value; escaped internally.
+
+Returns:
+    The path written.
+
+Raises:
+    RuntimeError: If no `config_file` is registered.
+
 #### `debug`
 
 True when the log level is DEBUG or lower.

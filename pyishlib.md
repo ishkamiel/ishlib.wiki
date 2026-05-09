@@ -6,7 +6,13 @@
 
 Compatibility shims for optional dependencies.
 
-Functions: `load_toml_file`, `load_toml_file_strict`, `toml_escape_basic_string`, `atomic_write_text`
+Functions: `load_toml_file`, `load_toml_file_strict`, `toml_escape_basic_string`, `is_toml_bare_key`, `atomic_write_text`
+
+## [`_toml_edit`](pyishlib-_toml_edit.md)
+
+Surgical TOML editing helpers.
+
+Functions: `set_kv_in_text`, `replace_or_append_section`
 
 ## [`cli_base`](pyishlib-cli_base.md)
 

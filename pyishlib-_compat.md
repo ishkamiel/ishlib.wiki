@@ -30,9 +30,19 @@ Raises:
 Escape *value* for inclusion in a TOML basic string literal.
 
 Protects a generated config against input that contains quotes,
-backslashes, newlines, or other C0 control characters; `tomllib`
-round-trips the escape sequences back to the original string on the
-next load.
+backslashes, newlines, or other characters the TOML spec forbids
+inside basic strings (C0 control chars `< 0x20`, plus `DEL`
+(`U+007F`)).  `tomllib` round-trips the escape sequences back to
+the original string on the next load.
+
+#### `is_toml_bare_key(name: str)`
+
+Return True iff *name* is a valid TOML bare key.
+
+Matches the TOML 1.0 grammar:
+https://toml.io/en/v1.0.0#keys -- `ALPHA / DIGIT / "-" / "_"`.
+Quoted keys (`"a key"` / `'a key'`) and dotted keys
+(`a.b.c`) are deliberately rejected.
 
 #### `atomic_write_text(path: Path, text: str)`
 
