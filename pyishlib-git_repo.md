@@ -136,6 +136,17 @@ so enumeration works under `--dry-run`. Returns an empty list
 when the repo has no submodules or when `git submodule foreach`
 fails for any reason.
 
+#### `iter_submodule_repos(recursive: bool = True)`
+
+Yield a `GitRepo` for every initialised submodule.
+
+Wraps `list_submodules` and runs `discover` against
+each path with `require_root=True`. Submodule entries that
+fail to resolve to a git working tree (rare; e.g. a stale
+checkout left behind after the submodule was deinitialised) are
+silently skipped so callers can iterate without try/except
+boilerplate.
+
 #### `status_porcelain(include_ignored: bool = False)`
 
 Return the working-tree status as `{relative_path: XY_code}`.
